@@ -1,0 +1,10 @@
+# Dockerfile for "app" service
+FROM node:20
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+
+COPY . .
+CMD ["node", "src/main.js"]
+  
